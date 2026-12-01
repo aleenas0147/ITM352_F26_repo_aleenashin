@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head><title>Quiz</title></head>
+<body>
+  <h1>Good luck, {{ name }}!</h1>
+  <form method="post" action="/results">
+    <p>{{ question.text }}</p>
+    {% for option in question.options %}
+      <label><input type="radio" name="answer" value="{{ option }}" required> {{ option }}</label><br>
+    {% endfor %}
+    <button type="submit">Submit</button>
+  </form>
+</body>
+</html>
