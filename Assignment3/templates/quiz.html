@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hawaii Trivia Quiz - {{ difficulty|capitalize }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<!-- quiz.js reads data-difficulty and fills this page using the API -->
+<main class="card" id="quiz" data-difficulty="{{ difficulty }}">
+  <h1>{{ difficulty|capitalize }} Quiz</h1>
+  <p id="status">Loading questions...</p>
+
+  <section id="question-box" hidden>
+    <h2 id="question"></h2>
+    <div id="options"></div>
+    <p id="feedback" aria-live="polite"></p>
+    <button id="next" hidden>Next</button>
+  </section>
+
+  <section id="results" hidden></section>
+  <p class="error" id="error"></p>
+  <p><a href="{{ url_for('index') }}">Back to home</a></p>
+</main>
+<script src="{{ url_for('static', filename='quiz.js') }}"></script>
+</body>
+</html>

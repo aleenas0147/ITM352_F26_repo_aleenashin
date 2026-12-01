@@ -1,0 +1,19 @@
+[
+  {"id": 1, "difficulty": "easy", "text": "What is the capital city of Hawaii?", "answer": "Honolulu", "wrong": ["Hilo", "Kailua", "Lahaina"]},
+  {"id": 2, "difficulty": "easy", "text": "Which Hawaiian word means \"thank you\"?", "answer": "Mahalo", "wrong": ["Aloha", "Ohana", "Kokua", "Pau"]},
+  {"id": 3, "difficulty": "easy", "text": "Which Hawaiian island is nicknamed \"The Big Island\"?", "answer": "Hawaii", "wrong": ["Maui", "Oahu", "Kauai"]},
+  {"id": 4, "difficulty": "easy", "text": "What does the Hawaiian word \"ohana\" mean?", "answer": "Family", "wrong": ["Friend", "Ocean", "Home"]},
+  {"id": 5, "difficulty": "easy", "text": "Which ocean surrounds Hawaii?", "answer": "Pacific", "wrong": ["Atlantic", "Indian", "Arctic"]},
+
+  {"id": 6, "difficulty": "medium", "text": "Which island is known as \"The Valley Isle\"?", "answer": "Maui", "wrong": ["Molokai", "Lanai", "Niihau", "Kauai"]},
+  {"id": 7, "difficulty": "medium", "text": "What kind of bird is the nene, Hawaii's state bird?", "answer": "A goose", "wrong": ["An owl", "A crow", "A duck"]},
+  {"id": 8, "difficulty": "medium", "text": "Which island is known as \"The Garden Isle\"?", "answer": "Kauai", "wrong": ["Oahu", "Maui", "Lanai", "Molokai"]},
+  {"id": 9, "difficulty": "medium", "text": "In what year did Hawaii become a U.S. state?", "answer": "1959", "wrong": ["1898", "1941", "1965"]},
+  {"id": 10, "difficulty": "medium", "text": "On which island is Pearl Harbor?", "answer": "Oahu", "wrong": ["Maui", "Hawaii", "Kauai", "Lanai"]},
+
+  {"id": 11, "difficulty": "hard", "text": "Which volcano on the Big Island is one of the most active in the world?", "answer": "Kilauea", "wrong": ["Haleakala", "Diamond Head", "Mauna Kea", "Koko Head", "Lanai Peak"]},
+  {"id": 12, "difficulty": "hard", "text": "Who was the first king to unite the Hawaiian Islands?", "answer": "Kamehameha I", "wrong": ["Kalakaua", "Kamehameha III", "Lunalilo"]},
+  {"id": 13, "difficulty": "hard", "text": "Who was the last reigning monarch of Hawaii?", "answer": "Queen Liliuokalani", "wrong": ["Queen Kaahumanu", "King Kalakaua", "Queen Emma", "King Lunalilo"]},
+  {"id": 14, "difficulty": "hard", "text": "How many letters are in the Hawaiian alphabet?", "answer": "13", "wrong": ["12", "18", "21", "26"]},
+  {"id": 15, "difficulty": "hard", "text": "Which is Hawaii's state fish?", "answer": "Humuhumunukunukuapuaa", "wrong": ["Mahimahi", "Ahi", "Opakapaka", "Ulua", "Moi"]}
+]

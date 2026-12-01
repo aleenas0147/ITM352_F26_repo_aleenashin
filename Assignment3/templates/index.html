@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hawaii Trivia Quiz</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main class="card">
+  <h1>Hawaii Trivia Quiz</h1>
+
+  {% if not name %}
+    <!-- First visit: ask for a name (saved in the session cookie) -->
+    <p>Aloha! What's your name?</p>
+    <form method="post">
+      <label for="name">Name</label>
+      <input id="name" name="name" maxlength="20" required autofocus>
+      <button type="submit">Start</button>
+    </form>
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+
+  {% else %}
+    <!-- Return visit: welcome back, pick a level, show history -->
+    <p>Welcome back, <strong>{{ name }}</strong>! <a href="{{ url_for('logout') }}">Not you?</a></p>
+
+    <h2>Choose a difficulty</h2>
+    <div class="levels">
+      <a class="button" href="{{ url_for('quiz', difficulty='easy') }}">Easy (1 pt)</a>
+      <a class="button" href="{{ url_for('quiz', difficulty='medium') }}">Medium (2 pts)</a>
+      <a class="button" href="{{ url_for('quiz', difficulty='hard') }}">Hard (3 pts)</a>
+    </div>
+
+    <h2>Your score history</h2>
+    {% if history %}
+      <table>
+        <tr><th>Date</th><th>Level</th><th>Correct</th><th>Points</th><th>Time</th></tr>
+        {% for s in history|reverse %}
+          <tr><td>{{ s.date }}</td><td>{{ s.difficulty }}</td><td>{{ s.correct }}/{{ s.total }}</td>
+              <td>{{ s.points }}/{{ s.max_points }}</td><td>{{ s.seconds }}s</td></tr>
+        {% endfor %}
+      </table>
+    {% else %}
+      <p>No scores yet - play your first quiz!</p>
+    {% endif %}
+  {% endif %}
+</main>
+</body>
+</html>

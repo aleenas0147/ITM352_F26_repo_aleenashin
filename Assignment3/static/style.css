@@ -1,0 +1,42 @@
+/* Simple, clean layout: one centered card */
+body {
+  font-family: Arial, sans-serif;
+  background: #e6f4f1;
+  margin: 0;
+  padding: 20px;
+}
+.card {
+  max-width: 600px;
+  margin: 0 auto;
+  background: white;
+  padding: 24px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+h1 { color: #0b6e69; }
+button, .button {
+  display: inline-block;
+  padding: 10px 16px;
+  margin: 4px 4px 4px 0;
+  border: none;
+  border-radius: 6px;
+  background: #0b6e69;
+  color: white;
+  font-size: 16px;
+  text-decoration: none;
+  cursor: pointer;
+}
+button:disabled { cursor: default; opacity: 0.8; }
+.option {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: #f0f0f0;
+  color: black;
+}
+.option.right { background: #4caf50; color: white; }
+.option.wrong { background: #e53935; color: white; }
+input { padding: 8px; font-size: 16px; }
+.error { color: #c62828; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border-bottom: 1px solid #ddd; padding: 6px; text-align: left; }
