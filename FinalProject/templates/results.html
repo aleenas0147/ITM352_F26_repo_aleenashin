@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<p>Analyzed <b>{{ n_postings }}</b> postings using <b>{{ method }}</b>.
+   Your skills: {{ my_skills|join(", ") if my_skills else "none entered" }}</p>
+
+{% for m in messages %}<p class="note">{{ m }}</p>{% endfor %}
+
+<h2>Your skill gap: learn these next</h2>
+{% if missing %}
+<table>
+  <tr><th>Missing skill</th><th>Postings</th><th>% of postings</th></tr>
+  {% for row in missing %}
+  <tr><td>{{ row.skill }}</td><td>{{ row.postings }}</td><td>{{ row.percent }}%</td></tr>
+  {% endfor %}
+</table>
+{% else %}<p>You have every in-demand skill we found. Nice work!</p>{% endif %}
+
+{% for c in charts %}<img src="{{ url_for('static', filename='charts/' + c) }}?v={{ range(100000)|random }}" alt="chart"><br>{% endfor %}
+
+<h2>Top skills in these postings</h2>
+<table>
+  <tr><th>Skill</th><th>Postings</th><th>% of postings</th><th>You have it?</th></tr>
+  {% set have_names = have|map(attribute="skill")|list %}
+  {% for row in top %}
+  <tr><td>{{ row.skill }}</td><td>{{ row.postings }}</td><td>{{ row.percent }}%</td>
+      <td>{{ "Yes" if row.skill in have_names else "No" }}</td></tr>
+  {% endfor %}
+</table>
+
+<p><a href="/download">Download results (CSV)</a> &middot; <a href="/">Start over</a></p>
+{% endblock %}

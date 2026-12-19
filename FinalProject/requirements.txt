@@ -1,0 +1,6 @@
+flask
+pandas
+matplotlib
+requests
+beautifulsoup4
+pytest

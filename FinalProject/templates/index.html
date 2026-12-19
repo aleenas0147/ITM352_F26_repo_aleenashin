@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<p>Find out which skills employers want and which ones you still need to learn.</p>
+
+{% if error %}<p class="error"><b>Error:</b> {{ error }}</p>{% endif %}
+
+<form action="/analyze" method="post" enctype="multipart/form-data">
+  <fieldset>
+    <legend>1. Choose job postings</legend>
+    <label><input type="radio" name="source" value="sample" checked> Use sample Hawaii MIS postings</label><br>
+    <label><input type="radio" name="source" value="urls"> Scrape job ad URLs (one per line):</label>
+    <textarea name="urls" rows="4" placeholder="https://example.com/jobs/business-analyst"></textarea><br>
+    <label><input type="radio" name="source" value="upload"> Upload a CSV (needs <i>title</i> and <i>description</i> columns):</label>
+    <input type="file" name="csv_file" accept=".csv">
+  </fieldset>
+
+  <fieldset>
+    <legend>2. Your skills</legend>
+    <textarea name="my_skills" rows="3" placeholder="Python, Excel, SQL"></textarea>
+    <small>Separate with commas or new lines.</small>
+  </fieldset>
+
+  <fieldset>
+    <legend>3. Options</legend>
+    <label><input type="checkbox" name="use_ai" {% if not ai_ready %}disabled{% endif %}>
+      Use AI to find skills (stretch goal)</label>
+    {% if not ai_ready %}<small> &mdash; set OPENAI_API_KEY to turn this on</small>{% endif %}
+  </fieldset>
+
+  <button type="submit">Analyze</button>
+</form>
+{% endblock %}
